@@ -100,6 +100,10 @@ public final class QdrantClient: Sendable {
         try await retryingOnce { options in try await points.get(request, metadata: metadata, options: options) }
     }
 
+    public func countPoints(_ request: QdrantCountPoints) async throws -> QdrantCountResponse {
+        try await retryingOnce { options in try await points.count(request, metadata: metadata, options: options) }
+    }
+
     public func upsertPoints(_ request: QdrantUpsertPoints) async throws -> QdrantPointsOperationResponse {
         try await retryingOnce { options in try await points.upsert(request, metadata: metadata, options: options) }
     }

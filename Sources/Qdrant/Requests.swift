@@ -152,6 +152,15 @@ extension QdrantGetPoints {
     }
 }
 
+extension QdrantCountPoints {
+    public init(collection: String, filter: QdrantFilter? = nil, exact: Bool? = nil) {
+        self.init()
+        collectionName = collection
+        if let filter { self.filter = filter }
+        if let exact { self.exact = exact }
+    }
+}
+
 extension QdrantUpsertPoints {
     public init(collection: String, points: [QdrantPointStruct], wait: Bool? = nil) {
         self.init()
