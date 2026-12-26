@@ -62,16 +62,16 @@ let hits = try await qdrant.query(
   a batch of points.
 - A failed call throws `RPCError`. Its `code` is `.notFound` for a missing collection and `.alreadyExists` when
   creating one that exists.
-- Calls on points (`query`, `getPoints`, `upsertPoints`, `updatePointsBatch`, `deletePoints`, `createFieldIndex`) are
-  sent a second time when the first attempt fails the way a broken connection does (`unavailable`, `internalError`,
-  `unknown`, `cancelled`, `deadlineExceeded`), as Qdrant's Rust client does. The second attempt waits for the
-  connection to come back, within its timeout. Calls on collections are not sent again.
+- Calls on points (`query`, `getPoints`, `countPoints`, `upsertPoints`, `updatePointsBatch`, `deletePoints`,
+  `createFieldIndex`) are sent a second time when the first attempt fails the way a broken connection does
+  (`unavailable`, `internalError`, `unknown`, `cancelled`, `deadlineExceeded`), as Qdrant's Rust client does. The
+  second attempt waits for the connection to come back, within its timeout. Calls on collections are not sent again.
 - A lost connection is retried at least once a second, so calls work again as soon as Qdrant is back. While it is
   down, a points call fails when its timeout ends and a collections call fails at once.
 
 ## What's covered
 
-`QdrantClient` has `collectionInfo`, `createCollection`, `updateCollection`, `deleteCollection` and the six calls on
+`QdrantClient` has `collectionInfo`, `createCollection`, `updateCollection`, `deleteCollection` and the seven calls on
 points above. Every other call of Qdrant's collections and points API exists in the generated
 `QdrantCollections.Client` and `QdrantPoints.Client`; to use one, add a method to `QdrantClient` that forwards to it,
 like the existing ones. Snapshots and the other services in Qdrant's API are not included.
